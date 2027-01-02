@@ -3,13 +3,7 @@
 <head><title>Data Transaksi - Sistem Informasi Perpustakaan</title></head>
 <body>
     <h2>Sistem Informasi Perpustakaan</h2>
-    <p>Pengguna: <b>{{ nama }}</b> (Petugas) | <a href="{{ url_for('logout') }}">Logout</a></p>
-    <nav>
-        <a href="{{ url_for('dashboard_petugas') }}">Menu Utama</a> |
-        <a href="{{ url_for('menu_buku') }}">Data Buku</a> |
-        <a href="{{ url_for('menu_anggota') }}">Data Anggota</a> |
-        <a href="{{ url_for('menu_transaksi') }}"><b>Data Peminjaman & Pengembalian</b></a>
-    </nav>
+    <p>Pengguna: <b>{{ nama }}</b> (Petugas) | <a href="{{ url_for('dashboard_petugas') }}">&larr; Kembali ke Menu</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
     <hr>
     <h3>Data Peminjaman & Pengembalian</h3>
     <table border="1" cellpadding="6">

@@ -3,13 +3,7 @@
 <head><title>Data Buku - Sistem Informasi Perpustakaan</title></head>
 <body>
     <h2>Sistem Informasi Perpustakaan</h2>
-    <p>Pengguna: <b>{{ nama }}</b> (Petugas) | <a href="{{ url_for('logout') }}">Logout</a></p>
-    <nav>
-        <a href="{{ url_for('dashboard_petugas') }}">Menu Utama</a> |
-        <a href="{{ url_for('menu_buku') }}"><b>Data Buku</b></a> |
-        <a href="{{ url_for('menu_anggota') }}">Data Anggota</a> |
-        <a href="{{ url_for('menu_transaksi') }}">Data Peminjaman & Pengembalian</a>
-    </nav>
+    <p>Pengguna: <b>{{ nama }}</b> (Petugas) | <a href="{{ url_for('dashboard_petugas') }}">&larr; Kembali ke Menu</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
     <hr>
     <h3>Manajemen Data Buku</h3>
     <form action="{{ url_for('tambah_buku') }}" method="POST">
@@ -28,7 +22,7 @@
             <td>{{ buku.stok }}</td>
             <td>
                 <a href="{{ url_for('edit_buku', id_buku=buku.id_buku) }}">Edit</a> | 
-                <a href="{{ url_for('hapus_buku', id_buku=buku.id_buku) }}" onclick="return confirm('Hapus buku?')">Hapus</a>
+                <a href="{{ url_for('hapus_buku', id_buku=buku.id_buku) }}" onclick="return confirm('Hapus buku ini?')">Hapus</a>
             </td>
         </tr>
         {% endfor %}

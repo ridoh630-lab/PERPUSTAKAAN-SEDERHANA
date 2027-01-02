@@ -72,7 +72,7 @@ def init_db():
     if not cursor.fetchone():
         cursor.execute(
             "INSERT INTO PETUGAS (username, password, nama_petugas, no_hp, alamat) VALUES (?, ?, ?, ?, ?)",
-            ('admin', 'admin123', 'Administrator', '08123456789', 'Perpustakaan')
+            ('admin', 'admin123', 'Petugas Perpustakaan', '08123456789', 'Perpustakaan')
         )
     conn.commit()
     conn.close()
@@ -124,13 +124,7 @@ def logout():
 def dashboard_petugas():
     if session.get('role') != 'petugas':
         return redirect(url_for('login'))
-    conn = get_db()
-    jml_buku = conn.execute("SELECT COUNT(*) FROM BUKU").fetchone()[0]
-    jml_anggota = conn.execute("SELECT COUNT(*) FROM ANGGOTA").fetchone()[0]
-    jml_pinjam = conn.execute("SELECT COUNT(*) FROM PEMINJAMAN WHERE status != 'Dikembalikan'").fetchone()[0]
-    conn.close()
-    return render_template('dashboard_petugas.html', nama=session.get('nama'), jml_buku=jml_buku, jml_anggota=jml_anggota, jml_pinjam=jml_pinjam)
-
+    return render_template('dashboard_petugas.html', nama=session.get('nama'))
 @app.route('/petugas/buku')
 def menu_buku():
     if session.get('role') != 'petugas':
@@ -139,6 +133,7 @@ def menu_buku():
     buku = conn.execute("SELECT * FROM BUKU").fetchall()
     conn.close()
     return render_template('menu_buku.html', daftar_buku=buku, nama=session.get('nama'))
+
 @app.route('/buku/tambah', methods=['POST'])
 def tambah_buku():
     if session.get('role') == 'petugas':
@@ -254,7 +249,6 @@ def proses_kembali(id_peminjaman):
             jatuh_tempo = datetime.strptime(pinjam['tanggal_jatuh_tempo'], '%Y-%m-%d')
             hari_telat = (datetime.now() - jatuh_tempo).days
             denda = hari_telat * 2000 if hari_telat > 0 else 0
-            
             conn.execute("UPDATE PEMINJAMAN SET status = 'Dikembalikan' WHERE id_peminjaman = ?", (id_peminjaman,))
             conn.execute("INSERT INTO PENGEMBALIAN (id_peminjaman, id_petugas, tanggal_kembali, denda) VALUES (?, ?, ?, ?)",
                          (id_peminjaman, session['user_id'], tgl_kembali, denda))
@@ -267,11 +261,7 @@ def proses_kembali(id_peminjaman):
 def dashboard_anggota():
     if session.get('role') != 'anggota':
         return redirect(url_for('login'))
-    conn = get_db()
-    jml_buku = conn.execute("SELECT COUNT(*) FROM BUKU").fetchone()[0]
-    pinjam_aktif = conn.execute("SELECT COUNT(*) FROM PEMINJAMAN WHERE id_anggota = ? AND status != 'Dikembalikan'", (session['user_id'],)).fetchone()[0]
-    conn.close()
-    return render_template('dashboard_anggota.html', nama=session.get('nama'), jml_buku=jml_buku, pinjam_aktif=pinjam_aktif)
+    return render_template('dashboard_anggota.html', nama=session.get('nama'))
 
 @app.route('/anggota/katalog')
 def katalog_buku():

@@ -3,13 +3,7 @@
 <head><title>Data Anggota - Sistem Informasi Perpustakaan</title></head>
 <body>
     <h2>Sistem Informasi Perpustakaan</h2>
-    <p>Pengguna: <b>{{ nama }}</b> (Petugas) | <a href="{{ url_for('logout') }}">Logout</a></p>
-    <nav>
-        <a href="{{ url_for('dashboard_petugas') }}">Menu Utama</a> |
-        <a href="{{ url_for('menu_buku') }}">Data Buku</a> |
-        <a href="{{ url_for('menu_anggota') }}"><b>Data Anggota</b></a> |
-        <a href="{{ url_for('menu_transaksi') }}">Data Peminjaman & Pengembalian</a>
-    </nav>
+    <p>Pengguna: <b>{{ nama }}</b> (Petugas) | <a href="{{ url_for('dashboard_petugas') }}">&larr; Kembali ke Menu</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
     <hr>
     <h3>Manajemen Data Anggota</h3>
     <form action="{{ url_for('tambah_anggota') }}" method="POST">
@@ -31,7 +25,7 @@
             <td>{{ a.alamat }}</td>
             <td>
                 <a href="{{ url_for('edit_anggota', id_anggota=a.id_anggota) }}">Edit</a> | 
-                <a href="{{ url_for('hapus_anggota', id_anggota=a.id_anggota) }}" onclick="return confirm('Hapus anggota?')">Hapus</a>
+                <a href="{{ url_for('hapus_anggota', id_anggota=a.id_anggota) }}" onclick="return confirm('Hapus anggota ini?')">Hapus</a>
             </td>
         </tr>
         {% endfor %}

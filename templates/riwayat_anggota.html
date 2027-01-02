@@ -3,12 +3,7 @@
 <head><title>Riwayat Peminjaman - Sistem Informasi Perpustakaan</title></head>
 <body>
     <h2>Sistem Informasi Perpustakaan</h2>
-    <p>Pengguna: <b>{{ nama }}</b> (Anggota) | <a href="{{ url_for('logout') }}">Logout</a></p>
-    <nav>
-        <a href="{{ url_for('dashboard_anggota') }}">Menu Utama</a> |
-        <a href="{{ url_for('katalog_buku') }}">Katalog Buku</a> |
-        <a href="{{ url_for('riwayat_anggota') }}"><b>Riwayat Peminjaman</b></a>
-    </nav>
+    <p>Pengguna: <b>{{ nama }}</b> (Anggota) | <a href="{{ url_for('dashboard_anggota') }}">&larr; Kembali ke Menu</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
     <hr>
     <h3>Riwayat Peminjaman & Pengembalian</h3>
     <table border="1" cellpadding="6">
