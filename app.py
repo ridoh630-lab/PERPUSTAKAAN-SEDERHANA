@@ -72,7 +72,7 @@ def init_db():
     if not cursor.fetchone():
         cursor.execute(
             "INSERT INTO PETUGAS (username, password, nama_petugas, no_hp, alamat) VALUES (?, ?, ?, ?, ?)",
-            ('admin', 'admin123', 'Petugas Perpustakaan', '08123456789', 'Perpustakaan')
+            ('ridho', '25650202', 'ridho karey', '08123456789', 'wakoko')
         )
     conn.commit()
     conn.close()
