@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Katalog Buku - Sistem Informasi Perpustakaan</title></head>
+<body>
+    <h2>Sistem Informasi Perpustakaan</h2>
+    <p>Pengguna: <b>{{ nama }}</b> (Anggota) | <a href="{{ url_for('logout') }}">Logout</a></p>
+    <nav>
+        <a href="{{ url_for('dashboard_anggota') }}">Menu Utama</a> |
+        <a href="{{ url_for('katalog_buku') }}"><b>Katalog Buku</b></a> |
+        <a href="{{ url_for('riwayat_anggota') }}">Riwayat Peminjaman</a>
+    </nav>
+    <hr>
+    <h3>Katalog Koleksi Buku</h3>
+    <table border="1" cellpadding="6">
+        <tr><th>Judul Buku</th><th>Penulis</th><th>Stok</th><th>Aksi</th></tr>
+        {% for buku in daftar_buku %}
+        <tr>
+            <td>{{ buku.judul_buku }}</td>
+            <td>{{ buku.penulis }}</td>
+            <td>{{ buku.stok }}</td>
+            <td>
+                {% if buku.stok > 0 %}
+                    <a href="{{ url_for('ajukan_pinjam', id_buku=buku.id_buku) }}">Pinjam Buku</a>
+                {% else %}
+                    Stok Habis
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

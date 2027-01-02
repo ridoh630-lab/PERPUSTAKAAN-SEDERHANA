@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><title>Data Anggota - Sistem Informasi Perpustakaan</title></head>
+<body>
+    <h2>Sistem Informasi Perpustakaan</h2>
+    <p>Pengguna: <b>{{ nama }}</b> (Petugas) | <a href="{{ url_for('logout') }}">Logout</a></p>
+    <nav>
+        <a href="{{ url_for('dashboard_petugas') }}">Menu Utama</a> |
+        <a href="{{ url_for('menu_buku') }}">Data Buku</a> |
+        <a href="{{ url_for('menu_anggota') }}"><b>Data Anggota</b></a> |
+        <a href="{{ url_for('menu_transaksi') }}">Data Peminjaman & Pengembalian</a>
+    </nav>
+    <hr>
+    <h3>Manajemen Data Anggota</h3>
+    <form action="{{ url_for('tambah_anggota') }}" method="POST">
+        <input type="text" name="nama_anggota" placeholder="Nama Lengkap" required>
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="text" name="no_hp" placeholder="No HP" required>
+        <input type="text" name="alamat" placeholder="Alamat" required>
+        <button type="submit">Tambah Anggota</button>
+    </form><br>
+    <table border="1" cellpadding="6">
+        <tr><th>ID</th><th>Nama</th><th>Username</th><th>No HP</th><th>Alamat</th><th>Aksi</th></tr>
+        {% for a in daftar_anggota %}
+        <tr>
+            <td>{{ a.id_anggota }}</td>
+            <td>{{ a.nama_anggota }}</td>
+            <td>{{ a.username }}</td>
+            <td>{{ a.no_hp }}</td>
+            <td>{{ a.alamat }}</td>
+            <td>
+                <a href="{{ url_for('edit_anggota', id_anggota=a.id_anggota) }}">Edit</a> | 
+                <a href="{{ url_for('hapus_anggota', id_anggota=a.id_anggota) }}" onclick="return confirm('Hapus anggota?')">Hapus</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

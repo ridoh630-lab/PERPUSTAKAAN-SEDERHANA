@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Menu Utama - Sistem Informasi Perpustakaan</title></head>
+<body>
+    <h2>Sistem Informasi Perpustakaan</h2>
+    <p>Pengguna: <b>{{ nama }}</b> (Anggota) | <a href="{{ url_for('logout') }}">Logout</a></p>
+    <nav>
+        <a href="{{ url_for('dashboard_anggota') }}"><b>Menu Utama</b></a> |
+        <a href="{{ url_for('katalog_buku') }}">Katalog Buku</a> |
+        <a href="{{ url_for('riwayat_anggota') }}">Riwayat Peminjaman</a>
+    </nav>
+    <hr>
+    <h3>Ringkasan Aktivitas</h3>
+    <ul>
+        <li><b>Total Koleksi Buku Tersedia:</b> {{ jml_buku }} Judul</li>
+        <li><b>Buku yang Sedang Dipinjam / Diajukan:</b> {{ pinjam_aktif }} Buku</li>
+    </ul>
+</body>
+</html>

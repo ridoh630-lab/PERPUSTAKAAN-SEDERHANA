@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head><title>Data Transaksi - Sistem Informasi Perpustakaan</title></head>
+<body>
+    <h2>Sistem Informasi Perpustakaan</h2>
+    <p>Pengguna: <b>{{ nama }}</b> (Petugas) | <a href="{{ url_for('logout') }}">Logout</a></p>
+    <nav>
+        <a href="{{ url_for('dashboard_petugas') }}">Menu Utama</a> |
+        <a href="{{ url_for('menu_buku') }}">Data Buku</a> |
+        <a href="{{ url_for('menu_anggota') }}">Data Anggota</a> |
+        <a href="{{ url_for('menu_transaksi') }}"><b>Data Peminjaman & Pengembalian</b></a>
+    </nav>
+    <hr>
+    <h3>Data Peminjaman & Pengembalian</h3>
+    <table border="1" cellpadding="6">
+        <tr><th>ID</th><th>Anggota</th><th>Buku</th><th>Tgl Pinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Denda</th><th>Aksi</th></tr>
+        {% for p in daftar_pinjam %}
+        <tr>
+            <td>{{ p.id_peminjaman }}</td>
+            <td>{{ p.nama_anggota }}</td>
+            <td>{{ p.judul_buku }}</td>
+            <td>{{ p.tanggal_pinjam }}</td>
+            <td>{{ p.tanggal_jatuh_tempo }}</td>
+            <td>{{ p.status }}</td>
+            <td>Rp {{ p.denda or 0 }}</td>
+            <td>
+                {% if p.status == 'Menunggu Konfirmasi' %}
+                    <a href="{{ url_for('konfirmasi_pinjam', id_peminjaman=p.id_peminjaman) }}">Konfirmasi Pinjam</a>
+                {% elif p.status in ['Dipinjam', 'Pengajuan Kembali'] %}
+                    <a href="{{ url_for('proses_kembali', id_peminjaman=p.id_peminjaman) }}">Catat Kembali</a>
+                {% else %}
+                    Selesai ({{ p.tanggal_kembali }})
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

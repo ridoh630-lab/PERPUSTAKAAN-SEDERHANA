@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Riwayat Peminjaman - Sistem Informasi Perpustakaan</title></head>
+<body>
+    <h2>Sistem Informasi Perpustakaan</h2>
+    <p>Pengguna: <b>{{ nama }}</b> (Anggota) | <a href="{{ url_for('logout') }}">Logout</a></p>
+    <nav>
+        <a href="{{ url_for('dashboard_anggota') }}">Menu Utama</a> |
+        <a href="{{ url_for('katalog_buku') }}">Katalog Buku</a> |
+        <a href="{{ url_for('riwayat_anggota') }}"><b>Riwayat Peminjaman</b></a>
+    </nav>
+    <hr>
+    <h3>Riwayat Peminjaman & Pengembalian</h3>
+    <table border="1" cellpadding="6">
+        <tr><th>Judul Buku</th><th>Tgl Pinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Tgl Kembali</th><th>Denda</th><th>Aksi</th></tr>
+        {% for r in riwayat_pinjam %}
+        <tr>
+            <td>{{ r.judul_buku }}</td>
+            <td>{{ r.tanggal_pinjam }}</td>
+            <td>{{ r.tanggal_jatuh_tempo }}</td>
+            <td>{{ r.status }}</td>
+            <td>{{ r.tanggal_kembali or '-' }}</td>
+            <td>Rp {{ r.denda or 0 }}</td>
+            <td>
+                {% if r.status == 'Dipinjam' %}
+                    <a href="{{ url_for('ajukan_kembali', id_peminjaman=r.id_peminjaman) }}">Ajukan Kembali</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
